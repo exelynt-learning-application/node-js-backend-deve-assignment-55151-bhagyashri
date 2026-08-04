@@ -1,14 +1,35 @@
+require("dotenv").config();
+
 const mongoose = require("mongoose");
+const winston = require("winston");
 
-// MongoDB Connection URL
-const MONGO_URL = "mongodb://127.0.0.1:27017/studentdb";
+// Logger Configuration
+const logger = winston.createLogger({
+  level: "info",
+  transports: [
+    new winston.transports.Console()
+  ]
+});
 
-// Connect to MongoDB
-mongoose
-  .connect(MONGO_URL)
-  .then(() => {
-    console.log("MongoDB Connected Successfully!");
-  })
-  .catch((err) => {
-    console.log("Connection Error:", err.message);
-  });
+const connectDB = async (retries = 5) => {
+  try {
+    await mongoose.connect(process.env.MONGO_URL);
+
+    logger.info("MongoDB Connected Successfully!");
+  } catch (error) {
+    logger.error(`Database Connection Failed: ${error.message}`);
+
+    if (retries > 0) {
+      logger.info(`Retrying... (${retries} attempts left)`);
+
+      setTimeout(() => {
+        connectDB(retries - 1);
+      }, 5000);
+    } else {
+      logger.error("Maximum retry attempts reached.");
+      process.exit(1);
+    }
+  }
+};
+
+connectDB();
