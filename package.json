@@ -1,0 +1,26 @@
+{
+  "name": "js-backend-deve-assignment-55151-bhagyashri",
+  "version": "1.0.0",
+  "description": "Module &amp; Week Assignments - This repository contains module-wise and week-wise assignment submissions.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/exelynt-learning-application/node-js-backend-deve-assignment-55151-bhagyashri.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/exelynt-learning-application/node-js-backend-deve-assignment-55151-bhagyashri/issues"
+  },
+  "homepage": "https://github.com/exelynt-learning-application/node-js-backend-deve-assignment-55151-bhagyashri#readme",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "mongoose": "^9.9.1"
+  }
+}
