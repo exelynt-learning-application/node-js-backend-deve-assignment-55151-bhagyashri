@@ -1,0 +1,70 @@
+NODE.JS INSTALLATION
+
+1. Install Node.js
+
+- Downloaded the latest Node.js version from https://nodejs.org.
+- Installed Node.js successfully.
+
+2. Verify Installation
+
+Open the terminal and run the following commands:
+
+node -v
+
+Output:
+v22.x.x
+
+npm -v
+
+Output:
+10.x.x
+
+3. Initialize a Node.js Project
+
+Create a new folder:
+
+mkdir my-node-app
+
+Move into the folder:
+
+cd my-node-app
+
+Initialize the project:
+
+npm init -y
+
+This command creates a package.json file automatically.
+
+4. package.json
+
+Example:
+
+{
+  "name": "my-node-app",
+  "version": "1.0.0",
+  "description": "My first Node.js project",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "",
+  "license": "ISC"
+}
+
+5. Create index.js
+
+console.log("Hello, Node.js!");
+
+6. Run the Application
+
+Command:
+
+node index.js
+
+Output:
+
+Hello, Node.js!
+
+Conclusion
+
+Node.js and npm were installed successfully. The installation was verified using terminal command
